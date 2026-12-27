@@ -1,6 +1,6 @@
-# LFM + OFDM Waveform Generation and Analysis
+# LFM and OFDM Waveform Analysis
 
-Welcome to the **LFM + OFDM Waveform Generation and Analysis** repository. This project is a comprehensive PyQt5 application designed for generating, analyzing, and transmitting combined LFM (Linear Frequency Modulated) and OFDM (Orthogonal Frequency Division Multiplexing) waveforms. It is built for both research and real-world testing scenarios and integrates with the ADALM-Pluto SDR for actual transmission. This README is extremely detailed to provide a complete understanding of the project for clients and end-users.
+Generate a chirp and a multicarrier waveform in PyQt5. Compare the plots before changing bandwidth or subcarrier settings. The plots work without a radio. Hardware transmission uses an ADALM-Pluto.
 
 ## Table of Contents
 - [Overview](#overview)
@@ -19,11 +19,6 @@ Welcome to the **LFM + OFDM Waveform Generation and Analysis** repository. This 
     - [Real-Time Transmission via ADALM-Pluto SDR](#real-time-transmission-via-adalm-pluto-sdr)
 - [Advanced Configuration](#advanced-configuration)
 - [Troubleshooting and FAQ](#troubleshooting-and-faq)
-- [Contributing](#contributing)
-- [License](#license)
-- [Changelog](#changelog)
-- [Acknowledgements](#acknowledgements)
-- [Contact](#contact)
 
 ## Overview
 The **LFM + OFDM Waveform Generation and Analysis** application provides an intuitive graphical interface that allows users to:
@@ -67,7 +62,7 @@ This tool is ideal for researchers, engineers, and industry professionals workin
 Clone this repository to your local machine using Git. Open a terminal (or Command Prompt) and run:
 
 ```
-git clone https://github.com/yourusername/LFM-OFDM-Waveform-Analysis.git
+git clone https://github.com/danyalwg/LFM-OFDM-Waveform-Analysis.git
 ```
 
 Navigate to the project directory:
@@ -77,14 +72,16 @@ cd LFM-OFDM-Waveform-Analysis
 ```
 
 ### Installing Dependencies
-It is recommended to create a virtual environment. Then install the required libraries using:
+Install the desktop dependencies.
 
 ```
-pip3 install numpy matplotlib scipy PyQt5 qdarkstyle adi iio
+python -m pip install numpy matplotlib scipy PyQt5 qdarkstyle
 ```
 
 
 ### Pluto SDR Driver Installation
+
+For the optional hardware path, install native libiio and run `python -m pip install pyadi-iio pylibiio`. Verify discovery with `python -c "import adi, iio; print(iio.scan_contexts())"`.
 For the ADALM-Pluto SDR integration, you must install the appropriate drivers. Please follow the official instructions for Windows:
 
 [Pluto SDR Drivers for Windows](https://wiki.analog.com/university/tools/pluto/drivers/windows)
@@ -158,7 +155,7 @@ This will open the main window of the application, giving you access to waveform
 ## Advanced Configuration
 For power users and developers, several advanced options are available:
 - **Waveform Scaling:**  
-  - Modify the scaling factors for LFM and OFDM signals directly in `main.py` to fine-tune the amplitude.
+  - Modify the scaling factors for LFM and OFDM signals directly in `joint_waveform_gui _v3.py` to fine-tune the amplitude.
 - **Cyclic Prefix Management:**  
   - Adjust the algorithms for adding and removing the cyclic prefix as needed.
 - **Custom Performance Metrics:**  
@@ -166,7 +163,7 @@ For power users and developers, several advanced options are available:
 - **SDR Configuration:**  
   - Tweak additional SDR parameters such as RF bandwidth and hardware gain within the code.
 - **Source Code Exploration:**  
-  - Developers can review the detailed implementation in `main.py` to understand signal generation, processing, and GUI integration.
+  - Developers can review the detailed implementation in `joint_waveform_gui _v3.py` to understand signal generation, processing, and GUI integration.
 
 ## Troubleshooting and FAQ
 
@@ -186,7 +183,7 @@ For power users and developers, several advanced options are available:
   **A:** Yes, the core functionalities are cross-platform. However, the ADALM-Pluto SDR integration is optimized for Windows due to driver support.
   
 - **Q: How can I modify the waveform parameters?**  
-  **A:** Use the GUI to adjust parameters. For advanced modifications, directly edit the source code in `main.py`.
+  **A:** Use the GUI to adjust parameters. For advanced modifications, directly edit the source code in `joint_waveform_gui _v3.py`.
   
 - **Q: Where can I find more detailed information about Pluto SDR?**  
   **A:** Visit the official [Pluto SDR Wiki](https://wiki.analog.com/university/tools/pluto) for comprehensive documentation and updates.
